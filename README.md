@@ -91,7 +91,7 @@ Clone and install:
 
 ```bash
 git clone https://github.com/chetan-parihar/ros2_debugging_app.git
-cd ros2_debug_desktop
+cd ros2_debugging_app
 chmod +x setup.sh
 bash setup.sh
 ```
