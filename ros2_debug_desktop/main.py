@@ -30,8 +30,8 @@ def main():
     # Set up application
     app = QApplication(sys.argv)
     app.setApplicationName("ROS 2 Debug Desktop")
-    app.setApplicationVersion("2.0.0")
-    app.setOrganizationName("ROS2 Tools - Developed by Chetan Parihar")
+    app.setApplicationVersion("1.0.0")
+    app.setOrganizationName("ROS2 Tools")
     
     # Set application style
     app.setStyle('Fusion')
@@ -63,7 +63,6 @@ def main():
         timer.start(500)
         
         print("🚀 ROS 2 Debug Desktop started successfully!")
-        print("💡 Use Ctrl+C to exit gracefully")
         print("👨‍💻 Developed by: Chetan Parihar")
         
         sys.exit(app.exec_())

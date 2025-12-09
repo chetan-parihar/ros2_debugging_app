@@ -1,7 +1,6 @@
 # ROS2DebugApp.py
 
 from imports import *
-
 from NodesGraph import *
 from Performance import *
 from ROS2InfoCollector import *
@@ -327,7 +326,7 @@ class ROS2DebugApp(QMainWindow):
             
 
     def setup_ui(self):
-        self.setWindowTitle("🚀 ROS 2 Debug Desktop - Developed by Chetan Parihar")
+        self.setWindowTitle("🚀 ROS-2 Debug Desktop App")
         
         # Set initial size and make resizable
         self.setGeometry(100, 100, 1400, 900)
