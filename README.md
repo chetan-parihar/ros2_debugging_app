@@ -1,121 +1,191 @@
 # ROS 2 Debug Desktop App 🚀
 
-A comprehensive, GUI-based dashboard for monitoring, debugging, and managing ROS 2 (Robot Operating System) environments. This application provides a unified interface to visualize nodes, topics, transforms (TF), system performance, and perform utility tasks like bag recording and service calls.
+A unified, GUI-based dashboard for monitoring, debugging, and managing ROS 2 systems. It visualizes topics, nodes, TF trees, performance metrics, and provides utilities like bag recording and service calls — all in one app.
 
-**Developed by:** Chetan Parihar
+**Author:** Chetan Parihar
+**License:** MIT (Open Source)
+
+---
 
 ## 🌟 Features
 
-### 1. 📡 Topics Monitor
-* Real-time list of active topics with types, publisher/subscriber counts, and Hz rates.
-* **Echo Tool:** Double-click any topic to echo messages (supports both single-shot and continuous echo).
-* Copy topic names and Frame IDs via context menu.
+### 1. 📡 Topic Monitor
 
-<img src="./App_images/Topic Monitor.png" width="80%" alt="Topic Monitor Dashboard Screenshot">
+* Live list of all active ROS 2 topics with types, pub/sub count, and frequency.
+* **Echo Tool:** Double-click a topic to echo its message (single-shot or continuous).
+* Copy topic names and Frame IDs via right-click menu.
+
+<img src="./App_images/Topic Monitor.png" width="80%">
 <br>
-<img src="./App_images/Topic Monitor_1.png" width="80%" alt="Topic Echo Dashboard Screenshot">
+<img src="./App_images/Topic Monitor_1.png" width="80%">
 
-* dubble click on topic name to echo topic once
-* dubble click on frame id to get frame if
+Notes:
 
---- 
+* Double-click topic name → echo once.
+* Double-click frame ID → print frame information.
 
-### 2. 🌐 Nodes & Graph
-* Visual representation of the ROS 2 network topology.
-* **Node Details:** Tree view showing specific publishers, subscribers, and services per node.
-<img src="./App_images/Node_Graph_1.png" width="80%" alt="Node Graph Echo Dashboard Screenshot">
+---
 
-* Topic filtering to isolate specific connections.
+### 2. 🌐 Nodes & Graph View
+
+* Visual graph of ROS 2 network topology.
+* Detailed tree view showing publishers, subscribers, and services per node.
+* Topic filtering for isolating specific connections.
+
+<img src="./App_images/Node_Graph_1.png" width="80%">
 
 ---
 
 ### 3. 🌳 TF Tree Visualizer
-* Generates and displays the Transform (TF) tree PDF within the app.
-* **TF Publisher:** Built-in tool to broadcast static transforms (x, y, z, r, p, y) directly from the GUI.
-* Auto-refresh capability to keep track of dynamic frames.
-<img src="./App_images/Tree.png" width="80%" alt="Tree Dashboard Screenshot">
+
+* Auto-generates TF tree as a PDF and loads it inside the GUI.
+* **Static TF Publisher:** Publish static transforms (x, y, z, roll, pitch, yaw).
+* Auto-refresh to follow dynamic frame changes.
+
+<img src="./App_images/Tree.png" width="80%">
 
 ---
 
 ### 4. 📊 Performance & Power
-* **System Monitor:** Real-time tracking of CPU, RAM, Disk I/O, and Network usage.
-* **ROS Resource Analysis:** Breakdown of memory and CPU usage per ROS node/process.
-* **Power Estimation:** Estimates power consumption based on computational load.
-* **Logs:** Searchable system and ROS log viewer.
 
-<img src="./App_images/Performance_power.png" width="80%" alt="Performance_power Dashboard Screenshot">
- 
+* Real-time CPU, RAM, Disk I/O, and Network monitoring.
+* Per-node breakdown of ROS CPU/memory usage.
+* Estimated power usage based on system load.
+* Searchable ROS and system log viewer.
+
+<img src="./App_images/Performance_power.png" width="80%">
+
 ---
+
 ### 5. 🔧 Utilities
-* **Bag Recorder:** Record specific topics or all data to `.mcap` or `.db3` files.
-* **Bag Player:** Play back recorded data with rate control.
 
-<img src="./App_images/Ros_bag.png" width="80%" alt="Performance_power Dashboard Screenshot">
+* **Bag Recorder:** Record any selection of topics (`.mcap` / `.db3`).
 
-<img src="./App_images/util_serice.png" width="80%" alt="Performance_power Dashboard Screenshot">
+* **Bag Player:** Playback recorded data with speed control.
 
-* **Service Caller:** GUI interface to call ROS 2 services with arguments (JSON/YAML format).
+  <img src="./App_images/Ros_bag.png" width="80%">
 
+* **Service Caller:** GUI interface for calling services using JSON/YAML request bodies.
+
+  <img src="./App_images/util_serice.png" width="80%">
 
 ---
 
 ## 🛠️ Prerequisites
 
-1.  **ROS 2 Distribution**: Tested on Humble Hawksbill (should work on Iron/Jazzy).
-2.  **Python 3.8+**
-3.  **System Packages**:
-    You need the standard ROS tools and the TF2 tools for tree generation:
-    ```bash
-    sudo apt install ros-humble-desktop ros-humble-tf2-tools ros-humble-rmw-cyclonedds-cpp
-    ```
-    *(Replace `humble` with your specific ROS 2 distro)*
+1. **ROS 2**: Tested on Humble; should work on Iron/Jazzy.
+2. **Python 3.8+**
+3. **Required Packages**
+
+   ```bash
+   sudo apt install ros-humble-desktop ros-humble-tf2-tools ros-humble-rmw-cyclonedds-cpp
+   ```
+
+   Replace `humble` with your ROS 2 distro if different.
+
+---
 
 ## 📦 Installation
 
-1.  **Clone the repository:**
-    ```bash
-    git clone git@github.com:chetan-parihar/ros2_debugging_app.git
-    cd ros2-debug-app
-    ```
+Clone and install:
 
-2.  **Install Python Dependencies:**
-    It is recommended to use `pip` to install the GUI and system monitoring libraries:
-    ```bash
-    pip install -r requirements.txt
-    ```
+```bash
+git clone https://github.com/chetan-parihar/ros2_debugging_app.git
+cd ros2_debug_desktop
+chmod +x setup.sh
+bash setup.sh
+```
 
-    *Note: If you encounter errors with PyQt5 on some Linux distributions, you may need to install the system package instead: `sudo apt install python3-pyqt5 python3-pyqt5.qtwebengine`.*
+Then open a new terminal and simply run:
+
+```
+bug
+```
+
+If PyQt5 gives issues on Linux, install system packages:
+
+```bash
+sudo apt install python3-pyqt5 python3-pyqt5.qtwebengine
+```
+
+---
 
 ## 🚀 Usage
 
-1.  **Source your ROS 2 environment:**
-    Open a terminal and source your installation (and your workspace if applicable).
-    ```bash
-    source /opt/ros/humble/setup.bash
-    # source ~/ros2_ws/install/setup.bash  (Optional: if debugging local nodes)
-    ```
+Source ROS:
 
-2.  **Run the Application:**
-    Navigate to the directory containing `main.py` and run:
-    ```bash
-    python3 main.py
-    ```
+```bash
+source /opt/ros/humble/setup.bash
+# source ~/ros2_ws/install/setup.bash  # optional for local packages
+```
+
+Run the app:
+
+```bash
+python3 main.py
+```
+
+Or use the global alias:
+
+```
+bug
+```
+
+---
 
 ## 🐛 Troubleshooting
 
-* **"ModuleNotFoundError: No module named 'rclpy'"**:
-    Ensure you have sourced your ROS 2 environment (`source /opt/ros/humble/setup.bash`) before running the script.
+**`ModuleNotFoundError: rclpy`**
+You forgot to source ROS. Run:
 
-* **TF Tree not showing**:
-    Ensure `tf2_tools` is installed (`sudo apt install ros-humble-tf2-tools`). The app relies on `view_frames` to generate the PDF.
+```
+source /opt/ros/humble/setup.bash
+```
 
-* **Graph View is empty**:
-    The graph view requires `PyQtWebEngine`. If you installed via pip and it fails, try installing the system package: `sudo apt install python3-pyqt5.qtwebengine`.
+**TF tree not visible**
+Install TF tools:
+
+```
+sudo apt install ros-humble-tf2-tools
+```
+
+**Graph view empty**
+Install Qt WebEngine:
+
+```
+sudo apt install python3-pyqt5.qtwebengine
+```
+
+---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Pull requests are welcome. Add features, improve tools, or enhance the UI.
 
-## 📄 License
+---
 
-[License Type, e.g., MIT]
+## 📄 License (MIT)
+
+```
+MIT License
+
+Copyright (c) 2024-2025 Chetan Parihar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights  
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell      
+copies of the Software, and to permit persons to whom the Software is         
+furnished to do so, subject to the following conditions:                       
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.                                
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR    
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,       
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE    
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER         
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING        
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER            
+DEALINGS IN THE SOFTWARE.
+```
