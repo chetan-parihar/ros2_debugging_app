@@ -92,7 +92,8 @@ Clone and install:
 ```bash
 git clone https://github.com/chetan-parihar/ros2_debugging_app.git
 cd ros2_debugging_app
-chmod +x setup.sh
+sudo apt install python3.10-venv
+sudo chmod +x setup.sh
 bash setup.sh
 ```
 

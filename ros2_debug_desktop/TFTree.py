@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 import sys
 import os
 import subprocess
@@ -16,6 +6,15 @@ import signal
 import tempfile
 import glob
 from datetime import datetime
+
+# ==========================================
+# CRITICAL FIX FOR UBUNTU 22.04 / WHITE SCREEN
+# ==========================================
+# 1. Force Qt to use X11 (xcb) instead of Wayland
+os.environ["QT_QPA_PLATFORM"] = "xcb"
+# 2. Disable GPU and Sandbox (Required for WebEngine on Linux)
+os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = "--disable-gpu --no-sandbox"
+
 from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QSplitter, QLabel, 
     QPushButton, QScrollArea, QLineEdit, QDoubleSpinBox, 
